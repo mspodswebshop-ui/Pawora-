@@ -1,10 +1,12 @@
 import { mollieProvider } from "./mollie";
+import { stripeProvider } from "./stripe";
 import { testProvider } from "./test-provider";
 import type { PaymentProvider } from "./types";
 
 const providers: Record<string, PaymentProvider> = {
   test: testProvider,
   mollie: mollieProvider,
+  stripe: stripeProvider,
 };
 
 export function getPaymentProvider(): PaymentProvider {
