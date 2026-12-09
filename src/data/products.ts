@@ -87,7 +87,7 @@ export const products: Product[] = [
     slug: "smart-feeding-puzzle",
     name: "Smart Feeding Puzzle",
     category: "eten-drinken",
-    price: 3999,
+    price: 3299,
     searchTerm: "Interactive Dog Puzzle Feeder",
     shortDescription: "Maak van elke maaltijd een spelletje.",
     description: [
