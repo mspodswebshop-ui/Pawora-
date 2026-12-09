@@ -23,7 +23,13 @@ export async function generateMetadata({ params }: PageProps<"/shop/[slug]">): P
     title: `${product.name} – ${product.searchTerm}`,
     description: `${product.searchTerm}: ${product.shortDescription} ${formatPrice(product.price)} incl. btw. Levering in België en Nederland.`,
     alternates: { canonical: `/shop/${product.slug}` },
-    openGraph: { title: product.name, description: product.shortDescription, type: "website" },
+    openGraph: {
+      title: product.name,
+      description: product.shortDescription,
+      type: "website",
+      images: [{ url: product.images[0].src, alt: product.images[0].alt }],
+    },
+    twitter: { card: "summary_large_image", images: [product.images[0].src] },
   };
 }
 
