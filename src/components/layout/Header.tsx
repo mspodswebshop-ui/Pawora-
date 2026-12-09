@@ -38,9 +38,10 @@ export function Header() {
   const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
 
   return (
+    <>
     <header
       className={`sticky top-0 z-40 transition-[background-color,box-shadow] duration-500 ${
-        scrolled || menuOpen ? "bg-cream/95 shadow-[0_1px_0_rgba(23,43,58,0.08)] backdrop-blur" : "bg-cream"
+        menuOpen ? "bg-cream shadow-[0_1px_0_rgba(23,43,58,0.08)]" : scrolled ? "bg-cream/95 shadow-[0_1px_0_rgba(23,43,58,0.08)] backdrop-blur" : "bg-cream"
       }`}
     >
       <div className="container-page flex h-[4.5rem] items-center justify-between">
@@ -96,11 +97,12 @@ export function Header() {
         </button>
       </div>
 
+    </header>
       {/* Mobiel menu */}
       <div
         id="mobile-menu"
         hidden={!menuOpen}
-        className="fixed inset-x-0 bottom-0 top-[4.5rem] z-40 bg-cream md:hidden"
+        className="fixed inset-x-0 bottom-0 top-[4.5rem] z-50 overflow-y-auto bg-cream md:hidden"
       >
         <nav
           aria-label="Mobiele navigatie"
@@ -130,6 +132,6 @@ export function Header() {
           </Link>
         </nav>
       </div>
-    </header>
+    </>
   );
 }
