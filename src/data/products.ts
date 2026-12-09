@@ -7,7 +7,7 @@ import type { Category, Product } from "@/lib/catalog/types";
  * Beschrijvingen bevatten bewust geen claims over maten, materialen of
  * gezondheid die nog niet door de leverancier bevestigd zijn.
  * Geen beoordelingen, kortingen of voorraadaantallen.
- * Car Seat Cover en Comfort Blanket gebruiken nog een illustratie
+ * De Comfort Blanket gebruikt nog een illustratie
  * tot de leveranciersfoto's beschikbaar zijn.
  */
 
@@ -138,33 +138,6 @@ export const products: Product[] = [
       { id: "v-gk-roze", options: { Uitvoering: "Roze (10-delig)" }, imageIndex: 0, available: true },
       { id: "v-gk-blauw", options: { Uitvoering: "Blauw (12-delig)" }, imageIndex: 1, available: true },
     ],
-    bestseller: true,
-    source: pending,
-  },
-  {
-    id: "p-car-seat-cover",
-    slug: "waterproof-car-seat-cover",
-    name: "Waterproof Car Seat Cover",
-    category: "onderweg",
-    price: 4999,
-    searchTerm: "Waterproof Dog Car Seat Cover",
-    shortDescription: "Beschermt je achterbank tegen haren, modder en natte poten.",
-    description: [
-      "Een waterafstotende beschermhoes voor de achterbank die je auto proper houdt na elke wandeling. De hoes wordt aan de hoofdsteunen bevestigd.",
-      "Na de rit neem je de hoes eenvoudig uit om ze uit te kloppen of schoon te maken.",
-    ],
-    features: [
-      "Waterafstotend",
-      "Bevestiging aan de hoofdsteunen",
-      "Beschermt zitting en rugleuning",
-      "Eenvoudig te verwijderen en te reinigen",
-    ],
-    images: [
-      { src: "/products/car-seat-cover.svg", alt: "Illustratie van de Waterproof Car Seat Cover" },
-      { src: "/products/car-seat-cover-alt.svg", alt: "Illustratie van de Waterproof Car Seat Cover, detail" },
-    ],
-    options: [],
-    variants: [{ id: "v-csc-default", options: {}, available: true }],
     bestseller: true,
     source: pending,
   },

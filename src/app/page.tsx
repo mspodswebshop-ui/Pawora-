@@ -91,7 +91,7 @@ export default async function HomePage() {
         </Reveal>
         <div className="-mx-5 mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-4 [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-2 md:gap-6 md:overflow-visible md:px-0 lg:grid-cols-4">
           {bestsellers.map((p, i) => (
-            <div key={p.id} className={`w-[78%] shrink-0 snap-start sm:w-[45%] md:w-auto ${i === 0 ? "lg:col-span-2 lg:row-span-2" : ""}`}>
+            <div key={p.id} className={`w-[78%] shrink-0 snap-start sm:w-[45%] md:w-auto ${i === 0 && bestsellers.length % 2 === 1 ? "lg:col-span-2 lg:row-span-2" : ""}`}>
               <Reveal delay={i * 80} className="h-full">
                 <ProductCard product={p} priority={i < 2} />
               </Reveal>
