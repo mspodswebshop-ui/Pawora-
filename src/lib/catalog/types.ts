@@ -20,6 +20,8 @@ export interface ProductVariant {
   price?: Money;
   /** SKU bij de leverancier – nodig voor de dropshipping-koppeling. */
   supplierSku?: string;
+  /** CJdropshipping variant-id (vid). Nodig om automatisch bij CJ te bestellen. */
+  cjVid?: string;
   /** Index in product.images die bij deze variant hoort (bv. de juiste kleur). */
   imageIndex?: number;
   available: boolean;

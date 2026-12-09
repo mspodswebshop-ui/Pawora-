@@ -15,7 +15,8 @@
 import { shipping, site } from "@/config/site";
 import { formatPrice } from "@/lib/format";
 import { getProductByIdSync } from "@/lib/catalog";
-import type { Order } from "@/lib/orders/types";
+import { orderStatusUrl } from "@/lib/orders/link";
+import type { Order, Shipment } from "@/lib/orders/types";
 
 export interface Email {
   subject: string;
@@ -161,6 +162,7 @@ export function orderConfirmationEmail(order: Order): Email {
       `We hebben je betaling goed ontvangen. Je bestelling <strong>${esc(order.id)}</strong> is bevestigd. We laten je per e-mail weten zodra er iets verandert.`,
     ) +
     timeline(1) +
+    button(orderStatusUrl(order.id), "Volg je bestelling") +
     itemsTable(order) +
     addressBlock(order) +
     note(
@@ -182,6 +184,7 @@ export function orderProcessingEmail(order: Order): Email {
       `Goed nieuws, ${esc(name)}: je bestelling <strong>${esc(order.id)}</strong> is doorgegeven aan ons magazijn en wordt klaargemaakt voor verzending.`,
     ) +
     timeline(2) +
+    button(orderStatusUrl(order.id), "Volg je bestelling") +
     itemsTable(order) +
     note(`Je ontvangt een nieuwe e-mail met je track &amp; trace-code zodra het pakket vertrekt. De verwachte levertijd blijft <strong>${shipping.deliveryEstimate}</strong> na je bestelling.`);
   return {
@@ -189,12 +192,6 @@ export function orderProcessingEmail(order: Order): Email {
     html: layout({ preheader: "Je bestelling is doorgegeven aan ons magazijn.", body }),
     text: `Hoi ${name},\n\nJe bestelling ${order.id} wordt klaargemaakt voor verzending. Je krijgt een e-mail met track & trace zodra het pakket vertrekt.\n\n${textItems(order)}`,
   };
-}
-
-export interface Shipment {
-  carrier: string;
-  trackingCode: string;
-  trackingUrl: string;
 }
 
 export function orderShippedEmail(order: Order, shipment: Shipment): Email {
@@ -230,6 +227,7 @@ export function orderDeliveredEmail(order: Order): Email {
       `Hoi ${esc(name)}, volgens de vervoerder is je bestelling <strong>${esc(order.id)}</strong> bezorgd. We hopen dat je hond er veel plezier aan heeft!`,
     ) +
     timeline(4) +
+    button(orderStatusUrl(order.id), "Bekijk je bestelling") +
     itemsTable(order) +
     note(
       `Niet ontvangen of is er iets mis? Laat het ons binnen 48 uur weten, dan zoeken we het samen uit. Je hebt <strong>${shipping.returnDays} dagen bedenktijd</strong>; lees ons <a href="${abs("/retourbeleid")}" style="color:${NAVY};">retourbeleid</a>.`,
@@ -267,5 +265,21 @@ ${esc(c.email)}${c.phone ? `<br>${esc(c.phone)}` : ""}</p>` +
     subject: `Nieuwe bestelling ${order.id} – ${formatPrice(order.total)}`,
     html: layout({ preheader: `${order.lines.length} product(en) voor ${c.firstName} ${c.lastName}, ${c.city}`, body }),
     text: `Nieuwe bestelling ${order.id}\n\n${textItems(order)}\n\nVerzenden naar:\n${c.firstName} ${c.lastName}\n${c.street}\n${c.postalCode} ${c.city}\n${countryName(c.country)}\n${c.email}${c.phone ? `\n${c.phone}` : ""}`,
+  };
+}
+
+export function supplierProblemEmail(order: Order, problem: string): Email {
+  const body =
+    heading("Actie nodig", `Probleem met ${order.id}`, "Deze bestelling kon niet automatisch afgehandeld worden bij de leverancier.") +
+    note(`<strong>Melding:</strong> ${esc(problem)}`) +
+    `<p style="margin:24px 0 0;font-size:15px;line-height:1.6;">Open <a href="${abs("/beheer")}" style="color:${NAVY};">/beheer</a> om het opnieuw te proberen of de bestelling handmatig te plaatsen. Veelvoorkomende oorzaken: te weinig CJ-saldo, een product zonder CJ-SKU, of een uitverkochte variant.</p>`;
+  return {
+    subject: `⚠️ Actie nodig: bestelling ${order.id}`,
+    html: layout({ preheader: problem, body }),
+    text: `Bestelling ${order.id} kon niet automatisch bij de leverancier geplaatst worden.
+
+Melding: ${problem}
+
+Ga naar ${abs("/beheer")}.`,
   };
 }

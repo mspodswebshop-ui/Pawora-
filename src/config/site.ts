@@ -45,6 +45,7 @@ export const nav = [
 
 export const footerLinks = [
   { href: "/contact", label: "Contact" },
+  { href: "/bestelling", label: "Volg je bestelling" },
   { href: "/veelgestelde-vragen", label: "Veelgestelde vragen" },
   { href: "/verzendbeleid", label: "Verzendbeleid" },
   { href: "/retourbeleid", label: "Retourbeleid" },

@@ -21,7 +21,25 @@ export interface OrderLine {
   unitPrice: number;
 }
 
-export type OrderStatus = "pending_payment" | "paid" | "sent_to_supplier" | "shipped" | "cancelled";
+export type OrderStatus = "pending_payment" | "paid" | "sent_to_supplier" | "shipped" | "delivered" | "cancelled";
+
+export interface Shipment {
+  carrier: string;
+  trackingCode: string;
+  trackingUrl: string;
+}
+
+export interface SupplierInfo {
+  /** Leverancier-id, bv. "cj" of "manual". */
+  name: string;
+  /** Ordernummer bij de leverancier (bv. CJ order id). */
+  orderId?: string;
+  /** Laatste status zoals de leverancier die rapporteert. */
+  status?: string;
+  /** Foutmelding als doorsturen mislukt is (wordt getoond in /beheer). */
+  error?: string;
+  lastSyncAt?: string;
+}
 
 export interface Order {
   id: string;
@@ -34,6 +52,12 @@ export interface Order {
   total: number;
   currency: "EUR";
   payment?: { provider: string; reference: string };
+  supplier?: SupplierInfo;
+  shipment?: Shipment;
+  /** Tijdstip waarop elke status bereikt werd. */
+  history?: { status: OrderStatus; at: string }[];
+  /** Welke e-mails al verstuurd zijn (voorkomt dubbele mails). */
+  emailsSent?: string[];
 }
 
 export interface CheckoutRequest {

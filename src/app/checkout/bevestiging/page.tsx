@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
+import { after } from "next/server";
+import { handlePaid } from "@/lib/fulfillment";
+import { orderStatusPath } from "@/lib/orders/link";
 import { shipping } from "@/config/site";
 import { formatPrice } from "@/lib/format";
 import { getOrder } from "@/lib/orders";
@@ -15,7 +18,7 @@ export const metadata: Metadata = {
 async function Confirmation({ searchParams }: { searchParams: PageProps<"/checkout/bevestiging">["searchParams"] }) {
   const { order: orderParam } = await searchParams;
   const orderId = typeof orderParam === "string" ? orderParam : "";
-  const order = orderId ? getOrder(orderId) : undefined;
+  const order = orderId ? await getOrder(orderId) : undefined;
 
   if (!order) {
     return (
@@ -30,6 +33,8 @@ async function Confirmation({ searchParams }: { searchParams: PageProps<"/checko
   const provider = getPaymentProvider();
   const testMode = provider.id === "test";
   const status = testMode || !order.payment ? "test" : await provider.getPaymentStatus(order.payment.reference);
+  // Vangnet: als de webhook van de betaalprovider nog niet binnen is, start de afhandeling hier.
+  if (status === "paid" && order.status === "pending_payment") after(() => handlePaid(order.id));
   const failed = status === "failed" || status === "canceled" || status === "expired";
 
   if (failed) {
@@ -70,7 +75,12 @@ async function Confirmation({ searchParams }: { searchParams: PageProps<"/checko
           <div className="flex justify-between text-lg font-semibold"><dt>Totaal</dt><dd>{formatPrice(order.total)}</dd></div>
         </dl>
       </div>
-      <div className="mt-10 text-center">
+      <div className="mt-10 flex flex-wrap justify-center gap-3">
+        {!testMode && (
+          <Link href={orderStatusPath(order.id)} className="btn btn-primary">
+            Volg je bestelling
+          </Link>
+        )}
         <Link href="/shop" className="btn btn-outline">Verder winkelen</Link>
       </div>
     </div>
