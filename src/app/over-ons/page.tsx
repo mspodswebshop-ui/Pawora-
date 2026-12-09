@@ -62,7 +62,7 @@ export default function AboutPage() {
           ))}
         </ul>
         <div className="mt-16 text-center">
-          <Link href="/shop" className="btn btn-primary">Shop Collection</Link>
+          <Link href="/shop" className="btn btn-primary">Bekijk de collectie</Link>
         </div>
       </section>
     </div>

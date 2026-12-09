@@ -58,7 +58,7 @@ export function CartDrawer() {
             <p className="font-display text-2xl">Je winkelmandje is leeg</p>
             <p className="mt-2 text-navy/65">Ontdek onze collectie voor je hond.</p>
             <Link href="/shop" onClick={cartDrawer.close} className="btn btn-primary mt-8">
-              Shop Collection
+              Bekijk de collectie
             </Link>
           </div>
         ) : (

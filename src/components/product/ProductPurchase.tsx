@@ -85,7 +85,7 @@ export function ProductPurchase({ product }: { product: Product }) {
               <CheckIcon width={18} height={18} /> Toegevoegd
             </>
           ) : available ? (
-            "Add to Cart"
+            "In winkelmandje"
           ) : (
             "Niet beschikbaar"
           )}

@@ -8,7 +8,7 @@ export default function NotFound() {
       <p className="mt-4 text-navy/70">Misschien is ze verplaatst, of is de link niet juist.</p>
       <div className="mt-8 flex justify-center gap-3">
         <Link href="/" className="btn btn-outline">Home</Link>
-        <Link href="/shop" className="btn btn-primary">Shop Collection</Link>
+        <Link href="/shop" className="btn btn-primary">Bekijk de collectie</Link>
       </div>
     </div>
   );

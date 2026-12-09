@@ -128,7 +128,7 @@ export function Header() {
             </li>
           </ul>
           <Link href="/shop" className="btn btn-primary mt-auto w-full">
-            Shop Collection
+            Bekijk de collectie
           </Link>
         </nav>
       </div>

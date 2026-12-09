@@ -85,7 +85,7 @@ export function CheckoutForm({ testMode }: { testMode: boolean }) {
     return (
       <div className="rounded-[2rem] bg-navy/5 px-6 py-20 text-center">
         <p className="font-display text-3xl">Je winkelmandje is leeg</p>
-        <Link href="/shop" className="btn btn-primary mt-8">Shop Collection</Link>
+        <Link href="/shop" className="btn btn-primary mt-8">Bekijk de collectie</Link>
       </div>
     );
   }
