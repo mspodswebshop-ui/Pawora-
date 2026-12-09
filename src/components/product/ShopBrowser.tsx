@@ -74,7 +74,7 @@ export function ShopBrowser({ products, categories }: { products: Product[]; cat
 
   return (
     <>
-      <div className="sticky top-[4.5rem] z-30 -mx-5 border-b border-navy/10 bg-cream/95 px-5 py-4 backdrop-blur md:static md:mx-0 md:border-0 md:bg-transparent md:px-0 md:backdrop-blur-none">
+      <div className="border-b border-navy/10 pb-5">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div role="group" aria-label="Categorie" className="-mx-5 flex gap-2 overflow-x-auto px-5 [scrollbar-width:none] md:mx-0 md:flex-wrap md:px-0">
             <Chip active={!categorie} onClick={() => update("categorie", null)}>Alles</Chip>
