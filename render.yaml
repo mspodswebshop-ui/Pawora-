@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: pawora
+    runtime: node
+    region: frankfurt
+    plan: free
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: PAYMENT_PROVIDER
+        value: test
+      - key: SUPPLIER
+        value: manual

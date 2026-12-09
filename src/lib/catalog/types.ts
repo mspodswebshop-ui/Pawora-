@@ -1,0 +1,48 @@
+/** Alle prijzen worden in centen opgeslagen om afrondingsfouten te vermijden. */
+export type Money = number;
+
+export interface ProductImage {
+  src: string;
+  alt: string;
+}
+
+export interface VariantOption {
+  /** Bijv. "Maat" of "Kleur" */
+  name: string;
+  values: string[];
+}
+
+export interface ProductVariant {
+  id: string;
+  /** Combinatie van optiewaarden, bijv. { Maat: "L" } */
+  options: Record<string, string>;
+  /** Optioneel afwijkende prijs voor deze variant. */
+  price?: Money;
+  /** SKU bij de leverancier – nodig voor de dropshipping-koppeling. */
+  supplierSku?: string;
+  available: boolean;
+}
+
+export interface Product {
+  id: string;
+  slug: string;
+  name: string;
+  category: CategorySlug;
+  price: Money;
+  shortDescription: string;
+  description: string[];
+  features: string[];
+  images: ProductImage[];
+  options: VariantOption[];
+  variants: ProductVariant[];
+  bestseller: boolean;
+  /** Herkomst van de productdata. "placeholder" = tijdelijke data. */
+  source: { supplier: string; supplierProductId?: string };
+}
+
+export type CategorySlug = "onderweg" | "eten-drinken" | "comfort" | "verzorging";
+
+export interface Category {
+  slug: CategorySlug;
+  name: string;
+}
