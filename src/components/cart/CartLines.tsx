@@ -17,7 +17,7 @@ export function CartLines({ lines, onNavigate, compact = false }: { lines: Price
             onClick={onNavigate}
             className={`relative shrink-0 overflow-hidden rounded-2xl bg-navy/5 ${compact ? "h-20 w-20" : "h-24 w-24 md:h-32 md:w-32"}`}
           >
-            <SmartImage src={line.product.images[0].src} alt={line.product.images[0].alt} fill sizes="128px" className="object-cover" />
+            <SmartImage src={line.product.images[line.variant.imageIndex ?? 0].src} alt={line.product.images[line.variant.imageIndex ?? 0].alt} fill sizes="128px" className="object-cover" />
           </Link>
           <div className="flex min-w-0 flex-1 flex-col">
             <div className="flex items-start justify-between gap-3">

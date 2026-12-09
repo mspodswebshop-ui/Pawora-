@@ -1,11 +1,11 @@
 "use client";
 
-import { useState } from "react";
 import type { ProductImage } from "@/lib/catalog/types";
 import { SmartImage } from "@/components/ui/SmartImage";
+import { useProductView } from "./ProductView";
 
 export function ProductGallery({ images }: { images: ProductImage[] }) {
-  const [active, setActive] = useState(0);
+  const { active, setActive } = useProductView();
   const current = images[active] ?? images[0];
   return (
     <div className="flex flex-col gap-4 md:flex-row-reverse">

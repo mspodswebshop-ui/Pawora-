@@ -1,13 +1,14 @@
 import type { Category, Product } from "@/lib/catalog/types";
 
 /**
- * TIJDELIJKE PRODUCTDATA
- * ---------------------
- * Deze producten zijn placeholders tot de echte leveranciersproducten
- * gekoppeld zijn (zie src/lib/suppliers). Beschrijvingen bevatten bewust
- * geen claims over materialen of afmetingen die nog niet bevestigd zijn.
- * Geen beoordelingen, kortingen of voorraadaantallen: die worden pas getoond
- * wanneer echte data van de leverancier beschikbaar is.
+ * PRODUCTDATA
+ * -----------
+ * Prijzen, namen en foto's zijn aangeleverd door PAWORA.
+ * Beschrijvingen bevatten bewust geen claims over maten, materialen of
+ * gezondheid die nog niet door de leverancier bevestigd zijn.
+ * Geen beoordelingen, kortingen of voorraadaantallen.
+ * Car Seat Cover en Comfort Blanket gebruiken nog een illustratie
+ * tot de leveranciersfoto's beschikbaar zijn.
  */
 
 export const categories: Category[] = [
@@ -17,142 +18,176 @@ export const categories: Category[] = [
   { slug: "verzorging", name: "Verzorging" },
 ];
 
-const placeholder = { supplier: "placeholder" };
+const pending = { supplier: "pending" };
 
 export const products: Product[] = [
   {
+    id: "p-car-lounge",
+    slug: "car-lounge-autobed-voor-honden",
+    name: "PAWORA Car Lounge",
+    category: "onderweg",
+    price: 9999,
+    searchTerm: "Dog Car Seat Bed",
+    shortDescription: "Een luxe, zachte lounge voor je hond op de achterbank.",
+    description: [
+      "Een knusse lounge voor op de achterbank. Het zachte, geribbelde pluche en de opstaande randen geven je hond een eigen plek om tijdens de rit te liggen.",
+      "De lounge hangt met verstelbare riemen aan de hoofdsteunen en beschermt meteen je zetel tegen haren en vuil. Je kunt hem ook in de koffer gebruiken.",
+    ],
+    features: [
+      "Zacht, geribbeld pluche met opstaande randen",
+      "Verstelbare riemen rond de hoofdsteunen",
+      "Voor op de achterbank of in de koffer",
+      "Beschermt je zetel tegen haren en vuil",
+    ],
+    images: [
+      { src: "/products/car-lounge-beige-koffer.jpg", alt: "Hond zit in de beige PAWORA Car Lounge in de koffer van een SUV" },
+      { src: "/products/car-lounge-beige.jpg", alt: "Beige PAWORA Car Lounge met bruine bevestigingsriemen" },
+      { src: "/products/car-lounge-camel.jpg", alt: "Hond ligt in de camelkleurige PAWORA Car Lounge op de achterbank" },
+      { src: "/products/car-lounge-grijs.jpg", alt: "Hond ligt in de grijze PAWORA Car Lounge op de achterbank" },
+    ],
+    options: [{ name: "Kleur", values: ["Beige", "Camel", "Grijs"] }],
+    variants: [
+      { id: "v-cl-beige", options: { Kleur: "Beige" }, imageIndex: 0, available: true },
+      { id: "v-cl-camel", options: { Kleur: "Camel" }, imageIndex: 2, available: true },
+      { id: "v-cl-grijs", options: { Kleur: "Grijs" }, imageIndex: 3, available: true },
+    ],
+    bestseller: true,
+    source: pending,
+  },
+  {
+    id: "p-go-bottle",
+    slug: "go-bottle-2-in-1-drinkfles",
+    name: "PAWORA Go Bottle 2-in-1",
+    category: "onderweg",
+    price: 3499,
+    searchTerm: "Portable Dog Water Bottle",
+    shortDescription: "Water en voer in één fles, voor elke wandeling.",
+    description: [
+      "Water en voer in één draagbare fles. Klap het drinkbakje open en laat je hond onderweg drinken, zonder losse bakjes mee te sleuren.",
+      "Onderaan zit een apart vak voor voer of snoepjes. Ideaal voor wandelingen, dagtrips en in de auto.",
+    ],
+    features: [
+      "Waterreservoir met drinkbakje",
+      "Apart vak voor voer of snoepjes",
+      "Bediening met één hand",
+      "Ophanglusje bovenaan",
+    ],
+    images: [
+      { src: "/products/go-bottle-roze.jpg", alt: "Roze PAWORA Go Bottle met watervak en voervak" },
+      { src: "/products/go-bottle-blauw.jpg", alt: "Blauwe PAWORA Go Bottle met watervak en voervak" },
+      { src: "/products/go-bottle-sfeer.jpg", alt: "Corgi drinkt uit de roze Go Bottle in het gras" },
+    ],
+    options: [{ name: "Kleur", values: ["Roze", "Blauw"] }],
+    variants: [
+      { id: "v-gb-roze", options: { Kleur: "Roze" }, imageIndex: 0, available: true },
+      { id: "v-gb-blauw", options: { Kleur: "Blauw" }, imageIndex: 1, available: true },
+    ],
+    bestseller: true,
+    source: pending,
+  },
+  {
+    id: "p-feeding-puzzle",
+    slug: "smart-feeding-puzzle",
+    name: "Smart Feeding Puzzle",
+    category: "eten-drinken",
+    price: 3999,
+    searchTerm: "Interactive Dog Puzzle Feeder",
+    shortDescription: "Maak van elke maaltijd een spelletje.",
+    description: [
+      "Verstop voer of snoepjes onder de schuifdekseltjes en in de draaischijf, en laat je hond zelf ontdekken hoe hij erbij komt.",
+      "Zo eet hij rustiger en heeft hij meteen een uitdaging voor zijn hoofd. Leuk voor binnen, op regenachtige dagen of wanneer je even weg bent.",
+    ],
+    features: [
+      "Schuifdekseltjes en een draaibare middenschijf",
+      "Voor brokjes of snoepjes",
+      "Speelse uitdaging bij elke maaltijd",
+    ],
+    images: [
+      { src: "/products/puzzle-feeder.jpg", alt: "Smart Feeding Puzzle met schuifdekseltjes en draaischijf, gevuld met brokjes" },
+      { src: "/products/puzzle-feeder-sfeer.jpg", alt: "Shiba kijkt toe terwijl de Smart Feeding Puzzle gevuld wordt" },
+    ],
+    options: [],
+    variants: [{ id: "v-fp-default", options: {}, available: true }],
+    bestseller: true,
+    source: pending,
+  },
+  {
+    id: "p-grooming-kit",
+    slug: "complete-grooming-kit",
+    name: "Complete Grooming Kit",
+    category: "verzorging",
+    price: 4499,
+    searchTerm: "Self Cleaning Dog Grooming Kit",
+    shortDescription: "Alles voor een verzorgde vacht, thuis.",
+    description: [
+      "Een complete verzorgingsset met een zelfreinigende borstel, kammen voor dagelijks borstelen en klitten, een nagelknipper en vijl, een schaar voor het bijwerken en siliconen badhandschoenen.",
+      "Alles wordt netjes opgeborgen in een handig etui. De blauwe set bevat daarnaast een badborstel met shampoodispenser en borstelhandschoenen.",
+    ],
+    features: [
+      "Zelfreinigende borstel, ontklitkam, metalen kam en vlooienkam",
+      "Nagelknipper, nagelvijl en schaar",
+      "Rubberen badborstel en siliconen badhandschoenen",
+      "Opbergetui",
+    ],
+    images: [
+      { src: "/products/grooming-kit-roze.jpg", alt: "Roze Complete Grooming Kit: borstels, kammen, nagelknipper, schaar, badhandschoenen en etui" },
+      { src: "/products/grooming-kit-blauw.jpg", alt: "Blauwe Complete Grooming Kit met extra badborstel en borstelhandschoenen" },
+    ],
+    options: [{ name: "Uitvoering", values: ["Roze (10-delig)", "Blauw (12-delig)"] }],
+    variants: [
+      { id: "v-gk-roze", options: { Uitvoering: "Roze (10-delig)" }, imageIndex: 0, available: true },
+      { id: "v-gk-blauw", options: { Uitvoering: "Blauw (12-delig)" }, imageIndex: 1, available: true },
+    ],
+    bestseller: true,
+    source: pending,
+  },
+  {
     id: "p-car-seat-cover",
-    slug: "premium-dog-car-seat-cover",
-    name: "Premium Dog Car Seat Cover",
+    slug: "waterproof-car-seat-cover",
+    name: "Waterproof Car Seat Cover",
     category: "onderweg",
     price: 4999,
-    shortDescription: "Beschermt je achterbank tegen haren, modder en krassen.",
+    searchTerm: "Waterproof Dog Car Seat Cover",
+    shortDescription: "Beschermt je achterbank tegen haren, modder en natte poten.",
     description: [
-      "Een beschermhoes voor de achterbank die je auto proper houdt na elke wandeling. De hoes wordt aan de hoofdsteunen bevestigd en vormt zo een comfortabele plek voor je hond.",
+      "Een waterafstotende beschermhoes voor de achterbank die je auto proper houdt na elke wandeling. De hoes wordt aan de hoofdsteunen bevestigd.",
       "Na de rit neem je de hoes eenvoudig uit om ze uit te kloppen of schoon te maken.",
     ],
     features: [
+      "Waterafstotend",
       "Bevestiging aan de hoofdsteunen",
       "Beschermt zitting en rugleuning",
       "Eenvoudig te verwijderen en te reinigen",
     ],
     images: [
-      { src: "/products/car-seat-cover.svg", alt: "Illustratie van de Premium Dog Car Seat Cover" },
-      { src: "/products/car-seat-cover-alt.svg", alt: "Illustratie van de Premium Dog Car Seat Cover, detail" },
-    ],
-    options: [{ name: "Maat", values: ["Standaard", "XL (SUV)"] }],
-    variants: [
-      { id: "v-csc-std", options: { Maat: "Standaard" }, available: true },
-      { id: "v-csc-xl", options: { Maat: "XL (SUV)" }, available: true },
-    ],
-    bestseller: true,
-    source: placeholder,
-  },
-  {
-    id: "p-slow-feeder",
-    slug: "slow-feeder-bundle",
-    name: "Slow Feeder Bundle",
-    category: "eten-drinken",
-    price: 3499,
-    shortDescription: "Laat je hond rustiger eten met een slimme voerbak.",
-    description: [
-      "Een slow feeder heeft een reliëf in de bak, waardoor je hond trager en bewuster eet. Ideaal voor honden die hun maaltijd in een paar seconden naar binnen schrokken.",
-      "De bundel combineert een slow feeder met bijpassende accessoires voor dagelijks gebruik.",
-    ],
-    features: [
-      "Reliëfpatroon dat het eettempo vertraagt",
-      "Geschikt voor droog- en natvoer",
-      "Eenvoudig schoon te maken",
-    ],
-    images: [
-      { src: "/products/slow-feeder.svg", alt: "Illustratie van de Slow Feeder Bundle" },
-      { src: "/products/slow-feeder-alt.svg", alt: "Illustratie van de Slow Feeder Bundle, bovenaanzicht" },
-    ],
-    options: [{ name: "Kleur", values: ["Navy", "Crème"] }],
-    variants: [
-      { id: "v-sf-navy", options: { Kleur: "Navy" }, available: true },
-      { id: "v-sf-cream", options: { Kleur: "Crème" }, available: true },
-    ],
-    bestseller: true,
-    source: placeholder,
-  },
-  {
-    id: "p-travel-set",
-    slug: "dog-travel-set",
-    name: "Dog Travel Set",
-    category: "onderweg",
-    price: 3999,
-    shortDescription: "Alles voor onderweg: drinken, voer en opbergen in één set.",
-    description: [
-      "Een compacte set voor dagtrips, wandelingen en vakanties. Zo heb je altijd water en een bakje bij de hand, waar je ook bent.",
-      "Alles past samen in een handige opbergtas.",
-    ],
-    features: [
-      "Compact mee te nemen",
-      "Voor wandelingen, dagtrips en vakanties",
-      "Opbergtas inbegrepen",
-    ],
-    images: [
-      { src: "/products/travel-set.svg", alt: "Illustratie van de Dog Travel Set" },
-      { src: "/products/travel-set-alt.svg", alt: "Illustratie van de Dog Travel Set, onderdelen" },
+      { src: "/products/car-seat-cover.svg", alt: "Illustratie van de Waterproof Car Seat Cover" },
+      { src: "/products/car-seat-cover-alt.svg", alt: "Illustratie van de Waterproof Car Seat Cover, detail" },
     ],
     options: [],
-    variants: [{ id: "v-ts-default", options: {}, available: true }],
+    variants: [{ id: "v-csc-default", options: {}, available: true }],
     bestseller: true,
-    source: placeholder,
+    source: pending,
   },
   {
-    id: "p-waterproof-blanket",
-    slug: "waterproof-dog-blanket",
-    name: "Waterproof Dog Blanket",
+    id: "p-comfort-blanket",
+    slug: "waterproof-comfort-blanket",
+    name: "Waterproof Comfort Blanket",
     category: "comfort",
     price: 3999,
-    shortDescription: "Een zachte, waterafstotende deken voor bank, bed of koffer.",
+    searchTerm: "Waterproof Dog Blanket",
+    shortDescription: "Een zachte beschermdeken voor bank, bed of hondenmand.",
     description: [
       "Een zachte deken met een waterafstotende laag, zodat natte poten en kleine ongelukjes niet doordringen tot je meubels.",
-      "Leg hem op de bank, het bed of in de koffer van de auto.",
+      "Leg hem op de bank, het bed of in de hondenmand.",
     ],
-    features: [
-      "Waterafstotende onderlaag",
-      "Zachte bovenzijde",
-      "Voor binnen en onderweg",
-    ],
+    features: ["Waterafstotende onderlaag", "Zachte bovenzijde", "Voor bank, bed en hondenmand"],
     images: [
-      { src: "/products/blanket.svg", alt: "Illustratie van de Waterproof Dog Blanket" },
-      { src: "/products/blanket-alt.svg", alt: "Illustratie van de Waterproof Dog Blanket, opgevouwen" },
-    ],
-    options: [{ name: "Maat", values: ["M", "L", "XL"] }],
-    variants: [
-      { id: "v-wb-m", options: { Maat: "M" }, available: true },
-      { id: "v-wb-l", options: { Maat: "L" }, available: true },
-      { id: "v-wb-xl", options: { Maat: "XL" }, available: true },
-    ],
-    bestseller: true,
-    source: placeholder,
-  },
-  {
-    id: "p-grooming-bundle",
-    slug: "grooming-bundle",
-    name: "Grooming Bundle",
-    category: "verzorging",
-    price: 4499,
-    shortDescription: "De basis voor een verzorgde vacht, thuis.",
-    description: [
-      "Een verzorgingsset met de essentials om de vacht van je hond thuis bij te houden: borstelen, ontklitten en afwerken.",
-      "Regelmatig borstelen helpt losse haren te verwijderen voor ze op je vloer belanden.",
-    ],
-    features: [
-      "Essentials voor vachtverzorging",
-      "Voor regelmatig gebruik thuis",
-      "Samen opgeborgen in één set",
-    ],
-    images: [
-      { src: "/products/grooming.svg", alt: "Illustratie van de Grooming Bundle" },
-      { src: "/products/grooming-alt.svg", alt: "Illustratie van de Grooming Bundle, onderdelen" },
+      { src: "/products/blanket.svg", alt: "Illustratie van de Waterproof Comfort Blanket" },
+      { src: "/products/blanket-alt.svg", alt: "Illustratie van de Waterproof Comfort Blanket, opgevouwen" },
     ],
     options: [],
-    variants: [{ id: "v-gb-default", options: {}, available: true }],
-    bestseller: true,
-    source: placeholder,
+    variants: [{ id: "v-wcb-default", options: {}, available: true }],
+    bestseller: false,
+    source: pending,
   },
 ];

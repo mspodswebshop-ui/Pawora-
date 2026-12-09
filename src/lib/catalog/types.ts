@@ -20,6 +20,8 @@ export interface ProductVariant {
   price?: Money;
   /** SKU bij de leverancier – nodig voor de dropshipping-koppeling. */
   supplierSku?: string;
+  /** Index in product.images die bij deze variant hoort (bv. de juiste kleur). */
+  imageIndex?: number;
   available: boolean;
 }
 
@@ -36,6 +38,8 @@ export interface Product {
   options: VariantOption[];
   variants: ProductVariant[];
   bestseller: boolean;
+  /** Belangrijkste zoekterm voor SEO (paginatitel en beschrijving). */
+  searchTerm: string;
   /** Herkomst van de productdata. "placeholder" = tijdelijke data. */
   source: { supplier: string; supplierProductId?: string };
 }

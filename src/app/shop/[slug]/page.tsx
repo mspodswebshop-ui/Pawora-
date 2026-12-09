@@ -7,6 +7,7 @@ import { formatPrice } from "@/lib/format";
 import { ProductCard } from "@/components/product/ProductCard";
 import { ProductGallery } from "@/components/product/ProductGallery";
 import { ProductPurchase } from "@/components/product/ProductPurchase";
+import { ProductViewProvider } from "@/components/product/ProductView";
 import { CheckIcon, ReturnIcon, TruckIcon } from "@/components/ui/icons";
 
 export async function generateStaticParams() {
@@ -19,8 +20,8 @@ export async function generateMetadata({ params }: PageProps<"/shop/[slug]">): P
   const product = await getProductBySlug(slug);
   if (!product) return { title: "Product niet gevonden" };
   return {
-    title: product.name,
-    description: `${product.shortDescription} ${formatPrice(product.price)} incl. btw. Levering in België en Nederland.`,
+    title: `${product.name} – ${product.searchTerm}`,
+    description: `${product.searchTerm}: ${product.shortDescription} ${formatPrice(product.price)} incl. btw. Levering in België en Nederland.`,
     alternates: { canonical: `/shop/${product.slug}` },
     openGraph: { title: product.name, description: product.shortDescription, type: "website" },
   };
@@ -62,6 +63,7 @@ export default async function ProductPage({ params }: PageProps<"/shop/[slug]">)
         </ol>
       </nav>
 
+      <ProductViewProvider>
       <div className="mt-6 grid gap-10 lg:grid-cols-12 lg:gap-16">
         <div className="lg:col-span-7">
           <ProductGallery images={product.images} />
@@ -119,6 +121,8 @@ export default async function ProductPage({ params }: PageProps<"/shop/[slug]">)
           </div>
         </div>
       </div>
+
+      </ProductViewProvider>
 
       <section aria-labelledby="meer" className="mt-24">
         <h2 id="meer" className="font-display text-3xl md:text-4xl">Ook interessant</h2>

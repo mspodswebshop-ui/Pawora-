@@ -7,6 +7,7 @@ import { cartDrawer } from "@/lib/cart/ui-store";
 import { formatPrice } from "@/lib/format";
 import { CheckIcon } from "@/components/ui/icons";
 import { QuantityStepper } from "@/components/ui/QuantityStepper";
+import { useProductView } from "./ProductView";
 
 export function ProductPurchase({ product }: { product: Product }) {
   const [selected, setSelected] = useState<Record<string, string>>(() => {
@@ -15,6 +16,14 @@ export function ProductPurchase({ product }: { product: Product }) {
   });
   const [quantity, setQuantity] = useState(1);
   const [added, setAdded] = useState(false);
+  const { setActive } = useProductView();
+
+  function select(optionName: string, value: string) {
+    const next = { ...selected, [optionName]: value };
+    setSelected(next);
+    const match = product.variants.find((v) => Object.entries(next).every(([k, val]) => v.options[k] === val));
+    if (match?.imageIndex !== undefined) setActive(match.imageIndex);
+  }
 
   const variant = useMemo(
     () => product.variants.find((v) => Object.entries(selected).every(([k, val]) => v.options[k] === val)),
@@ -57,7 +66,7 @@ export function ProductPurchase({ product }: { product: Product }) {
                     name={option.name}
                     value={value}
                     checked={isSelected}
-                    onChange={() => setSelected((s) => ({ ...s, [option.name]: value }))}
+                    onChange={() => select(option.name, value)}
                     className="sr-only"
                   />
                   {value}
