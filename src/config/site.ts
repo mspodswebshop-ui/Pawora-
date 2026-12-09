@@ -28,7 +28,7 @@ export const site = {
 
 export const shipping = {
   /** Verzendkosten in centen. TODO: afstemmen op je leverancier. */
-  standardCost: 495,
+  standardCost: 599,
   /** Gratis verzending vanaf dit subtotaal (in centen). Zet op null om uit te schakelen. */
   freeFrom: 5000 as number | null,
   /** Verwachte levertijd bij dropshipping. TODO: afstemmen op je leverancier. */
