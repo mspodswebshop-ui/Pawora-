@@ -1,4 +1,4 @@
-import { NextResponse, after } from "next/server";
+import { NextResponse, after, connection } from "next/server";
 import { syncIfStale } from "@/lib/fulfillment";
 import { listOpenSupplierOrders } from "@/lib/orders";
 
@@ -10,6 +10,7 @@ import { listOpenSupplierOrders } from "@/lib/orders";
  * (maximaal één keer per 30 minuten per bestelling) als vangnet voor gemiste webhooks.
  */
 export async function GET() {
+  await connection(); // altijd per aanvraag uitvoeren, nooit vooraf opbouwen
   after(async () => {
     try {
       for (const order of await listOpenSupplierOrders()) await syncIfStale(order);
