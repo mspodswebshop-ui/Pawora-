@@ -41,6 +41,7 @@ export const products: Product[] = [
       { src: "/products/car-lounge-beige-v2.jpg", alt: "Beige PAWORA Car Lounge met bruine bevestigingsriemen" },
       { src: "/products/car-lounge-camel.jpg", alt: "Hond ligt in de camelkleurige PAWORA Car Lounge op de achterbank" },
       { src: "/products/car-lounge-grijs.jpg", alt: "Hond ligt in de grijze PAWORA Car Lounge op de achterbank" },
+      { src: "/products/car-lounge-grijs-studio.jpg", alt: "Grijze PAWORA Car Lounge met rugleuning, zonder riemen in beeld" },
     ],
     options: [{ name: "Kleur", values: ["Beige", "Camel", "Grijs"] }],
     variants: [
