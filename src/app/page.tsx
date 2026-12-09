@@ -37,7 +37,7 @@ const reasons = [
 /** Sfeerbeeld per categorie (eigen productfoto's). */
 const categoryImages: Record<string, { src: string; alt: string; text: string }> = {
   onderweg: {
-    src: "/products/car-lounge-beige-koffer.jpg",
+    src: "/products/car-lounge-beige-koffer-v2.jpg",
     alt: "Hond in de PAWORA Car Lounge in de koffer van een auto",
     text: "Comfortabel in de auto en makkelijk op wandel.",
   },
@@ -47,7 +47,7 @@ const categoryImages: Record<string, { src: string; alt: string; text: string }>
     text: "Maak van elke maaltijd een spelletje.",
   },
   verzorging: {
-    src: "/products/grooming-kit-blauw.jpg",
+    src: "/products/grooming-kit-blauw-v2.jpg",
     alt: "De blauwe uitvoering van de Complete Grooming Kit",
     text: "Alles voor een verzorgde vacht.",
   },
