@@ -37,7 +37,7 @@ export const products: Product[] = [
       "Beschermt je zetel tegen haren en vuil",
     ],
     images: [
-      { src: "/products/car-lounge-beige-koffer.jpg", alt: "Hond zit in de beige PAWORA Car Lounge in de koffer van een SUV" },
+      { src: "/products/car-lounge-beige-koffer.jpg", alt: "Hond ligt in de beige PAWORA Car Lounge in de koffer van een SUV" },
       { src: "/products/car-lounge-beige.jpg", alt: "Beige PAWORA Car Lounge met bruine bevestigingsriemen" },
       { src: "/products/car-lounge-camel.jpg", alt: "Hond ligt in de camelkleurige PAWORA Car Lounge op de achterbank" },
       { src: "/products/car-lounge-grijs.jpg", alt: "Hond ligt in de grijze PAWORA Car Lounge op de achterbank" },
@@ -70,9 +70,9 @@ export const products: Product[] = [
       "Ophanglusje bovenaan",
     ],
     images: [
-      { src: "/products/go-bottle-roze.jpg", alt: "Roze PAWORA Go Bottle met watervak en voervak" },
-      { src: "/products/go-bottle-blauw.jpg", alt: "Blauwe PAWORA Go Bottle met watervak en voervak" },
-      { src: "/products/go-bottle-sfeer.jpg", alt: "Corgi drinkt uit de roze Go Bottle in het gras" },
+      { src: "/products/go-bottle-roze.jpg", alt: "Roze PAWORA Go Bottle met watervak en voervak (riem niet inbegrepen)" },
+      { src: "/products/go-bottle-blauw.jpg", alt: "Blauwe PAWORA Go Bottle met watervak en voervak (riem niet inbegrepen)" },
+      { src: "/products/go-bottle-sfeer.jpg", alt: "Corgi drinkt uit de roze Go Bottle tussen de herfstbladeren" },
     ],
     options: [{ name: "Kleur", values: ["Roze", "Blauw"] }],
     variants: [
@@ -100,7 +100,7 @@ export const products: Product[] = [
       "Speelse uitdaging bij elke maaltijd",
     ],
     images: [
-      { src: "/products/puzzle-feeder.jpg", alt: "Smart Feeding Puzzle met schuifdekseltjes en draaischijf, gevuld met brokjes" },
+      { src: "/products/puzzle-feeder.jpg", alt: "Smart Feeding Puzzle met schuifdekseltjes en draaischijf, gevuld met brokjes, op een houten vloer" },
       { src: "/products/puzzle-feeder-sfeer.jpg", alt: "Shiba kijkt toe terwijl de Smart Feeding Puzzle gevuld wordt" },
     ],
     options: [],
@@ -128,7 +128,7 @@ export const products: Product[] = [
     ],
     images: [
       { src: "/products/grooming-kit-roze.jpg", alt: "Roze Complete Grooming Kit: borstels, kammen, nagelknipper, schaar, badhandschoenen en etui" },
-      { src: "/products/grooming-kit-blauw.jpg", alt: "Blauwe Complete Grooming Kit met extra badborstel en borstelhandschoenen" },
+      { src: "/products/grooming-kit-blauw.jpg", alt: "Blauwe Complete Grooming Kit: borstels, kammen, nagelknipper, schaar, badborstel, handschoenen en etui" },
     ],
     options: [{ name: "Uitvoering", values: ["Roze (10-delig)", "Blauw (12-delig)"] }],
     variants: [
