@@ -15,3 +15,11 @@ export function getPaymentProvider(): PaymentProvider {
 }
 
 export const isTestMode = () => getPaymentProvider().id === "test";
+
+/** true als er echt geld betaald wordt (geen testmodus en geen test-sleutels). */
+export function paymentsAreLive(): boolean {
+  const id = getPaymentProvider().id;
+  if (id === "stripe") return (process.env.STRIPE_SECRET_KEY ?? "").startsWith("sk_live_");
+  if (id === "mollie") return (process.env.MOLLIE_API_KEY ?? "").startsWith("live_");
+  return false;
+}

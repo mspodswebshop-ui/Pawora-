@@ -9,6 +9,7 @@ import {
 } from "@/lib/email/templates";
 import { getOrder, updateOrder } from "@/lib/orders";
 import type { Order, Shipment } from "@/lib/orders/types";
+import { paymentsAreLive } from "@/lib/payments";
 import { getSupplier } from "@/lib/suppliers";
 import type { SupplierStatus } from "@/lib/suppliers/types";
 
@@ -36,6 +37,13 @@ export async function handlePaid(orderId: string): Promise<void> {
   order = (await updateOrder(order.id, { status: "paid" }))!;
   order = await sendOnce(order, "confirmation", order.customer.email, () => orderConfirmationEmail(order!));
   order = await sendOnce(order, "shop-new-order", shopNotifyAddress(), () => newOrderNotificationEmail(order!));
+  // Testbetalingen worden nooit automatisch bij de leverancier besteld (anders betaal je echt bij CJ).
+  if (!paymentsAreLive() && getSupplier().automatic) {
+    await updateOrder(order.id, {
+      supplier: { name: getSupplier().id, error: "Testbetaling: niet automatisch naar de leverancier gestuurd. Gebruik de knop om het toch te doen." },
+    });
+    return;
+  }
   await forwardToSupplier(order.id);
 }
 
