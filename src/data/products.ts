@@ -7,14 +7,11 @@ import type { Category, Product } from "@/lib/catalog/types";
  * Beschrijvingen bevatten bewust geen claims over maten, materialen of
  * gezondheid die nog niet door de leverancier bevestigd zijn.
  * Geen beoordelingen, kortingen of voorraadaantallen.
- * De Comfort Blanket gebruikt nog een illustratie
- * tot de leveranciersfoto's beschikbaar zijn.
  */
 
 export const categories: Category[] = [
   { slug: "onderweg", name: "Onderweg" },
   { slug: "eten-drinken", name: "Eten & drinken" },
-  { slug: "comfort", name: "Comfort" },
   { slug: "verzorging", name: "Verzorging" },
 ];
 
@@ -139,28 +136,6 @@ export const products: Product[] = [
       { id: "v-gk-blauw", options: { Uitvoering: "Blauw (12-delig)" }, imageIndex: 1, available: true },
     ],
     bestseller: true,
-    source: pending,
-  },
-  {
-    id: "p-comfort-blanket",
-    slug: "waterproof-comfort-blanket",
-    name: "Waterproof Comfort Blanket",
-    category: "comfort",
-    price: 3999,
-    searchTerm: "Waterproof Dog Blanket",
-    shortDescription: "Een zachte beschermdeken voor bank, bed of hondenmand.",
-    description: [
-      "Een zachte deken met een waterafstotende laag, zodat natte poten en kleine ongelukjes niet doordringen tot je meubels.",
-      "Leg hem op de bank, het bed of in de hondenmand.",
-    ],
-    features: ["Waterafstotende onderlaag", "Zachte bovenzijde", "Voor bank, bed en hondenmand"],
-    images: [
-      { src: "/products/blanket.svg", alt: "Illustratie van de Waterproof Comfort Blanket" },
-      { src: "/products/blanket-alt.svg", alt: "Illustratie van de Waterproof Comfort Blanket, opgevouwen" },
-    ],
-    options: [],
-    variants: [{ id: "v-wcb-default", options: {}, available: true }],
-    bestseller: false,
     source: pending,
   },
 ];

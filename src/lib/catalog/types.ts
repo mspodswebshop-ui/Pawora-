@@ -44,7 +44,7 @@ export interface Product {
   source: { supplier: string; supplierProductId?: string };
 }
 
-export type CategorySlug = "onderweg" | "eten-drinken" | "comfort" | "verzorging";
+export type CategorySlug = "onderweg" | "eten-drinken" | "verzorging";
 
 export interface Category {
   slug: CategorySlug;
